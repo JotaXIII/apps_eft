@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Caparazón Pizza</string>
+    <style name="Theme.Caparazon" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F8F5ED</item>
+    </style>
+</resources>
