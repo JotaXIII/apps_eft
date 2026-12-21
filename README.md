@@ -32,6 +32,17 @@ El seguimiento en segundo plano funciona durante la sesión activa mediante el s
 
 El servidor procesa los recordatorios aunque el cliente esté desconectado. En **Pedidos eliminados**, el personal puede consultar los eventos, responsables y cambios anteriores del pedido. La eliminación de la ficha del cliente también elimina sus pedidos conforme a la confirmación de esa operación. El filtro **Fecha de última actualización** se aplica al cambio más reciente de cada pedido.
 
+## Windows ARM64
+
+Para ejecutar el APK en Windows 11 ARM64 puede utilizarse [WSA-Next ARM64](https://github.com/wesmar/wsa-next/releases/tag/arm64-preview), una versión comunitaria experimental del subsistema Android.
+
+1. Instalar WSA-Next ARM64 y completar los requisitos que indique su instalador.
+2. Iniciar Android e instalar el APK mediante la opción de instalación de aplicaciones de WSA-Next.
+3. Abrir Caparazón Pizza y conectar con la dirección HTTPS de la red local del servidor, incluida en su certificado, y su huella SHA-256.
+4. Iniciar sesión con una cuenta registrada en ese servidor.
+
+La dirección `10.0.2.2` es propia de Android Emulator. En WSA debe utilizarse una dirección alcanzable del servidor. El permiso de notificaciones y su integración con Windows deben comprobarse en la instalación utilizada.
+
 ## Arquitectura
 
 | Componente | Responsabilidad |
