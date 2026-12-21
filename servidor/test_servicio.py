@@ -15,18 +15,18 @@ class FlujoEftTest(unittest.TestCase):
             def enviar(ruta, datos=None, token="", origen="personal"):
                 return servicio.ejecutar(ruta, datos or {}, token, origen)
 
-            cuenta = {"correo": "personal@duoc.cl", "contraseña": "PruebaLocal2026"}
+            cuenta = {"correo": "personal@pizzeria.cl", "contraseña": "PruebaLocal2026"}
             self.assertFalse(enviar("/estado")["inicializado"])
             codigo = enviar("/configurar", cuenta | {"activación": "activacion-de-prueba"})["codigo"]
             personal = enviar("/entrar", cuenta)
             self.assertTrue(personal["personal"])
             admin = personal["token"]
             cliente = {
-                "id": 0, "nombre": "Camila", "correo": "camila@duoc.cl", "contraseña": "ClaveCamila2026",
+                "id": 0, "nombre": "Camila", "correo": "camila@cliente.cl", "contraseña": "ClaveCamila2026",
                 "teléfono": "+56 9 1234 5678", "dirección": "Avenida Central 100", "preferencias": ""
             }
             enviar("/clientes", cliente, admin)
-            enviar("/clientes", cliente | {"correo": "alex@duoc.cl", "nombre": "Alex"}, admin)
+            enviar("/clientes", cliente | {"correo": "alex@cliente.cl", "nombre": "Alex"}, admin)
             clientes = enviar("/datos", token=admin)["clientes"]
             id_cliente = next(ficha["id"] for ficha in clientes if ficha["correo"] == cliente["correo"])
             enviar("/clientes", cliente | {"id": id_cliente, "preferencias": "Sin aceitunas"}, admin)
@@ -42,7 +42,7 @@ class FlujoEftTest(unittest.TestCase):
 
             enviar("/pedidos", pedido | {"id": id_pedido, "repartidor": "Natalia"}, admin)
             cliente_sesion = enviar("/entrar", cliente, origen="cliente")["token"]
-            otro = enviar("/entrar", cliente | {"correo": "alex@duoc.cl"}, origen="otro")["token"]
+            otro = enviar("/entrar", cliente | {"correo": "alex@cliente.cl"}, origen="otro")["token"]
             enviar("/avanzar", estado, admin)
             with self.assertRaises(Rechazo) as conflicto:
                 enviar("/avanzar", estado, admin)
