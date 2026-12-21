@@ -1,6 +1,9 @@
 package cl.caparazonpizza.ui
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -22,6 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -98,6 +102,8 @@ private fun Aplicacion(vm: PizzaViewModel) {
         }
     }
     estado.codigo?.let { codigo ->
+        val contexto = LocalContext.current
+        var copiado by remember(codigo) { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = {},
             title = { Text("Código de recuperación") },
@@ -107,7 +113,20 @@ private fun Aplicacion(vm: PizzaViewModel) {
                     Text(codigo, style = MaterialTheme.typography.titleMedium)
                 }
             },
-            confirmButton = { TextButton(vm::limpiar) { Text("Código guardado") } }
+            confirmButton = { TextButton(vm::limpiar) { Text("Código guardado") } },
+            dismissButton = {
+                TextButton({
+                    val contenido = ClipData.newPlainText("Código de recuperación", codigo)
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        contenido.description.extras = android.os.PersistableBundle().apply {
+                            putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true)
+                        }
+                    }
+                    (contexto.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+                        .setPrimaryClip(contenido)
+                    copiado = true
+                }) { Text(if (copiado) "Código copiado" else "Copiar código") }
+            }
         )
     }
 }
